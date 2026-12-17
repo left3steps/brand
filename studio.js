@@ -56,7 +56,7 @@
       if (performance.now()-swipedAt<400) event.preventDefault();
     });
     function shadeHeader(){
-      document.body.classList.toggle('past', feature.getBoundingClientRect().bottom <= header.offsetHeight);
+      document.body.classList.toggle('past', feature.getBoundingClientRect().bottom <= header.offsetHeight + 2);
     }
     ['pageshow','resize','scroll'].forEach(type=>window.addEventListener(type,shadeHeader,{passive:true}));
     shadeHeader();
