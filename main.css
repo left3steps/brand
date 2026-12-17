@@ -56,13 +56,13 @@ a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulati
 .frame.active img{animation:drift 18s cubic-bezier(.21,.6,.4,1) both}
 @keyframes drift{from{transform:scale(1.025)}to{transform:scale(1.09)}}
 .frame:after{content:"";background:#0003}
-.frame.jerrican:after{background:rgba(0,0,0,.1)}
+.frame.jerrican:after{background:linear-gradient(100deg,rgba(0,0,0,.14) 0%,rgba(0,0,0,.08) 48%,rgba(0,0,0,.39) 79%,rgba(0,0,0,.28))}
 .frame.cosworker:after{background:#0006}
 .frame.greedilous:after{background:#0001}
 .frame.ap865 img{object-position:50% 56%;transform:scale(1.37);animation:none}
 .screens:after{content:"";background:linear-gradient(180deg,rgba(0,0,0,.57),transparent 25%,transparent 65%,rgba(0,0,0,.66) 100%)}
 .signature{text-align:center;position:relative;top:-1.4%;pointer-events:none}
-.signature h1{font-size:min(14.6vw,28svh);line-height:1;letter-spacing:-.083em;font-weight:600;padding-right:.085em;white-space:nowrap}
+.signature h1{font-size:min(14.1vw,28svh);line-height:1;letter-spacing:-.027em;font-weight:600;padding-right:.027em;white-space:nowrap}
 .signature p{font-size:clamp(17px,1.6vw,39px);font-weight:400;letter-spacing:-.035em;line-height:1.2;margin-top:1.25vw}
 .feature-link{touch-action:pan-y pinch-zoom;cursor:pointer}
 .feature-link:focus-visible{outline-offset:-6px}
@@ -93,7 +93,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulati
 .archive{padding:clamp(64px,7.2vw,200px) var(--side) clamp(76px,8vw,200px)}
 .archive-title,.work-name,.colophon,.case-meta,.case-nav{justify-content:space-between}
 .archive-title{align-items:flex-end}
-.archive-title h2,.studio>h2{font-size:var(--heading);letter-spacing:-.077em;line-height:1}
+.archive-title h2,.studio>h2{font-size:var(--heading);letter-spacing:-.054em;line-height:1}
 .archive-title sup{font-size:.28em;letter-spacing:-.045em;vertical-align:top;margin:.34em 0 0 .4em;display:inline-block}
 .views{gap:1.25em;margin-bottom:.25em}
 .views button{gap:.4em}
@@ -145,7 +145,7 @@ footer{background:#111;color:#fff;padding:clamp(64px,6.2vw,172px) var(--side) 0}
 .contact-intro h2{font-size:clamp(24px,2vw,56px);letter-spacing:-.05em}
 .contact-intro p{font:400 var(--small)/1.4 var(--ko);color:#cdcdcd}
 .mail{margin:clamp(35px,4.5vw,125px) 0 2vw}
-.mail a{display:inline-flex;align-items:center;gap:.28em;letter-spacing:-.078em;font-size:9.28vw;font-weight:500;line-height:1}
+.mail a{display:inline-flex;align-items:center;gap:.28em;letter-spacing:-.046em;font-size:9.06vw;font-weight:500;line-height:1}
 .mail svg{width:.78em;height:.78em;stroke-width:1.35;transition:transform .3s}
 .contact-info{justify-content:space-between;font-size:clamp(16px,1.34vw,32px)}
 address,.copy{font:400 clamp(15px,1.2vw,26px)/1.4 var(--ko)}
@@ -157,7 +157,7 @@ address,.copy{font:400 clamp(15px,1.2vw,26px)/1.4 var(--ko)}
 /* Project pages */
 .case-title{padding:calc(var(--bar) + 3vw) var(--side) 2.25vw}
 .back svg{width:1.35em;height:1.35em}
-.case-title h1{font-size:clamp(56px,11.7vw,330px);line-height:1.06;letter-spacing:-.08em;margin:.24em 0 .28em -.044em;overflow-wrap:break-word;text-wrap:balance}
+.case-title h1{font-size:clamp(56px,11.7vw,330px);line-height:1.06;letter-spacing:-.05em;margin:.24em 0 .28em -.044em;overflow-wrap:break-word;text-wrap:balance}
 .case-meta{font-size:clamp(15px,1.26vw,31px);font-weight:400;gap:1.1em}
 .opening{background:#f5f5f5}
 .opening img{max-height:100svh;object-fit:cover}
@@ -174,7 +174,7 @@ address,.copy{font:400 clamp(15px,1.2vw,26px)/1.4 var(--ko)}
 video{background:#111}
 .case-nav{margin:2vw var(--side) 0;border-top:1px solid var(--line);padding:4vw 0}
 .following{display:flex;flex-direction:column;align-items:flex-end;gap:.6em;font-size:var(--small)}
-.following strong{font-size:clamp(42px,5.4vw,150px);letter-spacing:-.066em;line-height:1.15;gap:.4em}
+.following strong{font-size:clamp(42px,5.4vw,150px);letter-spacing:-.045em;line-height:1.15;gap:.4em}
 .following svg{width:.9em;height:.9em;transition:transform .25s}
 @media(hover:hover){
   .mast nav a:hover:after{transform:scaleX(1)}
@@ -190,10 +190,10 @@ video{background:#111}
   .console{grid-template-columns:1fr auto;row-gap:28px}
   .strip{grid-column:1/-1;grid-row:2;justify-self:center}
   .strip button{width:clamp(54px,8vw,82px)}
-  .frame.jerrican img{object-position:32% 50%}
+  .frame.jerrican img{object-position:23% 50%}
   .frame.greedilous img{object-position:69% center}
   .frame.cosworker img{object-position:69% center}
-  .signature h1{font-size:min(17.2vw,30svh)}
+  .signature h1{font-size:min(16.9vw,30svh)}
   .signature{top:-3%}
   .studio,.description{grid-template-columns:1fr 2.2fr}
   .work-name h3{font-size:22px}
@@ -211,9 +211,10 @@ video{background:#111}
   .mast nav a{gap:.1em}
   .mast nav svg{width:.84em;height:.84em}
   .signature{top:-4.5%}
-  .signature h1{font-size:18.5vw}
+  .signature p{text-shadow:0 1px 5px rgba(0,0,0,.32)}
+  .signature h1{font-size:17.45vw}
   .signature p{margin-top:3.8vw;font-size:clamp(14px,3.8vw,19px)}
-  .frame.jerrican img{object-position:24% 50%}
+  .frame.jerrican img{object-position:15.5% 50%}
   .frame.ap865 img{object-position:52% center}
   .frame.eden img{object-position:42% 50%}
   .console{bottom:max(29px,env(safe-area-inset-bottom));row-gap:26px}
@@ -252,7 +253,7 @@ video{background:#111}
   .contact-info{flex-direction:column;align-items:flex-start;gap:.8em}
   .contact-intro{gap:1em}
   .contact-intro p{font-size:13px}
-  .mail a{font-size:9.05vw}
+  .mail a{font-size:8.95vw}
   .copy{font-size:14px;margin-bottom:1.8em}
   .colophon{margin-top:70px;padding:1em 0}
   .case-title{padding:calc(var(--bar) + 20px) var(--side) 24px}
@@ -278,8 +279,10 @@ video{background:#111}
   .caption p{font-size:11px}
   .pager button{width:36px}
   .count{font-size:12px}
-  .filters{gap:1px 13px}
-  .filters button{font-size:14px}
+}
+@media(max-width:440px){
+  .filters{justify-content:space-between;gap:0}
+  .filters button{font-size:clamp(12px,3.6vw,15px);min-height:40px}
 }
 @media(max-height:610px) and (orientation:landscape){
   .feature{height:100svh;min-height:310px}
