@@ -169,7 +169,8 @@
     player.play().catch(()=>{});
     reveal(clip);
     const r = frame.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > innerHeight) {
+    const mastHeight = document.querySelector('.mast').offsetHeight;
+    if (section.getBoundingClientRect().top < mastHeight - 1 || r.bottom > innerHeight) {
       section.scrollIntoView({block:'start',behavior:reduced.matches ? 'instant' : 'smooth'});
     }
   }
