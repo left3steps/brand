@@ -12,6 +12,7 @@
     const caption = $('.caption a');
     const header = $('.mast');
     const count = $('.count b');
+    const cinema = $('.cinema');
     let selected = 0;
     function show(n) {
       selected = (n + slides.length) % slides.length;
@@ -56,7 +57,12 @@
       if (performance.now()-swipedAt<400) event.preventDefault();
     });
     function shadeHeader(){
-      document.body.classList.toggle('past', feature.getBoundingClientRect().bottom <= header.offsetHeight + 2);
+      const boundary = header.offsetHeight + 2;
+      document.body.classList.toggle('past', feature.getBoundingClientRect().bottom <= boundary);
+      if (cinema) {
+        const r = cinema.getBoundingClientRect();
+        document.body.classList.toggle('in-cinema', r.top <= boundary && r.bottom > boundary);
+      }
     }
     ['pageshow','resize','scroll'].forEach(type=>window.addEventListener(type,shadeHeader,{passive:true}));
     shadeHeader();
@@ -117,5 +123,74 @@
       clearTimeout(timer);
       timer=setTimeout(()=>{label.textContent=initial;},2600);
     });
+  }
+})();
+
+// Main video library. The links also open plain MP4s without scripting.
+(() => {
+  const section = document.querySelector('#video');
+  if (!section) return;
+  const player = section.querySelector('video');
+  const frame = section.querySelector('.projection');
+  const queue = section.querySelector('.queue');
+  const clips = Array.from(queue.querySelectorAll('.clip'));
+  const project = section.querySelector('.film-project');
+  const [previous, next] = section.querySelectorAll('.reel-arrows button');
+  const counter = section.querySelector('.reel-arrows b');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let resume = true;
+
+  function reveal(clip) {
+    // Scroll only the film list, leaving the main document in place.
+    const a = clip.getBoundingClientRect();
+    const box = queue.getBoundingClientRect();
+    const left = Math.min(0, a.left-box.left) + Math.max(0, a.right-box.right);
+    const top = Math.min(0, a.top-box.top) + Math.max(0, a.bottom-box.bottom);
+    if (left || top) queue.scrollBy({left, top, behavior:reduced.matches ? 'instant' : 'smooth'});
+  }
+  function playFilm(index) {
+    current = (index + clips.length) % clips.length;
+    const clip = clips[current];
+    const brand = clip.querySelector('strong').textContent;
+    const title = clip.querySelector('.clip-label span').textContent;
+    clips.forEach(item => item.setAttribute('aria-current', String(item === clip)));
+    counter.textContent = String(current+1).padStart(2,'0');
+    section.querySelector('h3 span').textContent = brand;
+    section.querySelector('h3 small').textContent = title;
+    project.href = clip.dataset.case;
+    project.setAttribute('aria-label',brand+' 프로젝트 보기');
+    frame.dataset.shape = clip.dataset.shape;
+    player.setAttribute('aria-label',brand+' — '+title);
+    if (player.src !== clip.href) {
+      player.poster = clip.href.replace(/\.mp4$/,'.webp');
+      player.src = clip.href;
+    } else player.currentTime = 0;
+    player.play().catch(()=>{});
+    reveal(clip);
+    const r = frame.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight) {
+      section.scrollIntoView({block:'start',behavior:reduced.matches ? 'instant' : 'smooth'});
+    }
+  }
+  clips.forEach((clip,i)=>clip.addEventListener('click',e=>{
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
+    e.preventDefault();
+    playFilm(i);
+  }));
+  previous.addEventListener('click',()=>playFilm(current-1));
+  next.addEventListener('click',()=>playFilm(current+1));
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry])=>{
+      if (entry.intersectionRatio < .05 && !player.paused && !document.fullscreenElement) {
+        resume = true;
+        player.pause();
+      } else if (entry.intersectionRatio >= .45 && resume && !reduced.matches && !navigator.connection?.saveData) {
+        resume = false;
+        player.play().catch(()=>{});
+      }
+    }, {threshold:[0,.05,.45]});
+    player.addEventListener('play',()=>{resume=false;});
+    observer.observe(player);
   }
 })();
